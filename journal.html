@@ -1,560 +1,541 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Andy - Blog Page</title>
-</head>  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Andy - Blog Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #e5ecf2; --ink: #10233d; --soft: #44566d; --line: #b7c6d4; --link: #1d5896;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --text: "Times New Roman", Times, serif;
+  color-scheme: light dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); }
+.wrap { max-width: 62rem; margin: 0 auto; }
+
+.masthead { padding: clamp(1.5rem, 5vw, 3.5rem) 0 clamp(1.5rem, 4vw, 2.5rem); }
+.masthead h1 { margin: 0; font: 700 clamp(3.5rem, 11vw, 7.5rem)/.9 var(--display); letter-spacing: -.01em; }
+
+/* One post = photo on the left, title + date + entry on the right */
+.post {
+  display: grid;
+  grid-template-columns: minmax(0, 0rem) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(4vw, 3.5rem);
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
+.post > img {
+  grid-column: 2; grid-row: 1 / span 3;
+  top: 1.5rem; align-self: start; 
+  width: 500px;  object-fit: cover;
+  background: var(--line);
+
+}
+.post:has(details[open]) > img { filter: none; }
+.post > :not(img) { grid-column: 2; }
+
+.post h2 { margin: 0 0 .6rem; font: 600 clamp(2rem, 4.5vw, 3rem)/1.02 var(--display); text-wrap: balance; }
+.date { margin: 0 0 1rem; font: 500 1.15rem/1 var(--display); letter-spacing: .02em; color: var(--soft); }
+
+summary {
+  display: inline-flex; align-items: baseline; gap: .5rem; padding: .4rem 0;
+  list-style: none; cursor: pointer; color: var(--link);
+  font: 600 1.15rem/1 var(--display);
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; width: .8em; }
+details[open] > summary::before { content: "\2212"; }
+summary:hover { text-decoration: underline; text-underline-offset: .25em; }
+summary:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+
+/* Entry text is plain: blank line = new paragraph, no <br> needed */
+.entry {
+  margin: 1rem 0 0; max-width: 999rem;
+  font: 400 1.2rem/1.65 var(--text);
+  white-space: pre-line; overflow-wrap: break-word;
+}
+.entry i { color: var(--soft); }
+
+@media (max-width: 44rem) {
+  .post { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .post > img { grid-column: 1; grid-row: auto; position: static; aspect-ratio: 16 / 10; margin-bottom: 1.25rem; }
+  .post > :not(img) { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .post > img { transition: none; } }
+</style>
+</head>
 <body>
+<div class="wrap">
 
-<div class="blog-container">
-        
-        <!-- LEFT COLUMN: All Images -->
-        <div class="column">
-            <img class="bkg" src="https://i.pinimg.com/736x/61/85/57/6185570d1927d84e4c2e68dd33a476bb.jpg" alt="Andy Margallo">
-            <img class="bkg" src="https://i.pinimg.com/736x/e4/7f/46/e47f463052ea56d1d68899c8ed6848c7.jpg" alt="Andy Margallo">
-            <img class="bkg" src="https://i.pinimg.com/736x/3e/42/95/3e42955d7f565bc8e766cc3762fbbf18.jpg" alt="Andy Margallo">
-            <img class="bkg" src="https://i.pinimg.com/736x/cb/26/10/cb2610a7d3e3c0144277dc4a62fe971e.jpg" alt="Andy Margallo">
-            <img class="bkg" src="https://i.pinimg.com/736x/fe/34/73/fe3473351bc8fb39a3fa7c7f47c8c52b.jpg" alt="Andy Margallo">
-            <img class="bkg" src="https://i.pinimg.com/736x/6f/39/06/6f390687e41050bdb14287fb3c68af71.jpg" alt="Andy Margallo"> 
-            <img class="bkg" src="https://i.pinimg.com/736x/c0/12/16/c01216ab3947e6be4d4d1c15139c0e87.jpg" alt="Andy Margallo">
-            <img class="bkg" src="https://i.pinimg.com/736x/fd/9a/8a/fd9a8a1a6440dba6ac306b2d017979c9.jpg" alt="Andy Margallo">
-            <img class="bkg" src="https://i.pinimg.com/736x/20/95/89/2095898d16d0b8e493992f9755c22e83.jpg" alt="Andy Margallo">
-            <img class="bkg" src="https://i.pinimg.com/736x/bd/dc/52/bddc525b4810863869a6a6797aea8d58.jpg" alt="Andy Margallo">
-            <img class="bkg" src="https://i.pinimg.com/736x/9b/1f/57/9b1f57fbbe422a56c6d1534babe57cf1.jpg" alt="Andy Margallo">
-        </div>
-<div class="column">
-        <!-- RIGHT COLUMN: Separate Blog Posts -->
+<header class="masthead">
+  <h1>Property of Andy</h1>
+  <h2>A blog page by Kurt Andrei Margallo</h2>
+</header>
 
-        <!-- PASTE IT HERE!!! -->
- <div class="expandable-post">
-          <h2 class="post-title">I speak soft Hoping you'll hear me</h2>
-                <p class="post-preview">Novemberr 10, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p> 
+<main>
+
+<!--
+  HOW TO ADD A POST
+  1. Copy the block below.
+  2. Paste it under the "NEW POSTS GO HERE" line (newest on top).
+  3. Fill in the image link, title, date, and your text.
+
+  Writing the entry: just type. A blank line starts a new paragraph.
+  Don't use <br>. Use <i>...</i> for italics (lyrics).
+
+  <article class="post">
+    <img src="PASTE IMAGE LINK" alt="">
+    <h2>Title</h2>
+    <p class="date">Month 1, 2026</p>
+    <details>
+      <summary>Read</summary>
+<pre class="entry">
+Your text here.
+
+Next paragraph.
+</pre>
+    </details>
+  </article>
+-->
+
+<!-- NEW POSTS GO HERE -->
+<article class="post">
+  <img src="https://i.imgur.com/xuUltOK.jpeg" alt="">
+  <h2>If I were you, I'll hate me more</h2>
+  <p class="date">November 28, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+ Originating from the Rio Grande Valley in South Texas in 2018, the band Riley! has carved out a distinct space in modern underground rock with their high-energy, emotionally unfiltered sound. Named after vocalist and guitarist Ryan Bluhm’s beloved cat, the project began as a low-stakes creative outlet born out of isolation, boredom, and friendship in a region far removed from traditional music hubs. Musically, the band pairs twinkly, high-capo guitar riffs and raucous rhythm sections with raw, confessional lyrics that balance self-deprecating humor with genuine vulnerability. Through releases like their 2021 LP Already Fucked, 2024’s Keep Your Cool, and their 2026 EP To Live and Die in the American South, Riley! has grown from a local DIY act into a fixture on Pure Noise Records while retaining their scrappy, cathartic edge. 
+
+Riley!’s trajectory and sonic identity place them squarely at the heart of the 5th wave emo movement, an era defined less by a single rigid aesthetic and more by genre fluidity, hyper-online DIY culture, and the synthesis of past emo traditions. Emerging in the late 2010s and 2020s alongside peers like Origami Angel and Carly Cosgrove, 5th wave emo breaks down walls between 90s Midwest emo, 2000s pop-punk hooks, and experimental indie rock. Rather than treating emo as a solemn, gatekept genre, bands in this wave embrace maximalist energy, post-ironic wit, and unapologetic sincerity. Riley! embodies this ethos by channeling the technical, twinkly guitar work of the 4th wave revival through the punchy, hook-driven urgency of pop-punk and the unfiltered emotional candor of modern internet-era songwriting.
+
+If true beauty is inner beauty then I want someone who is truly beautiful in the inside. I'm not saying that someone who is conventionally attractive is a red flag, but its kinda weird for me to date someone who's all looks. I want someone who knows what it means to be ugly in an already cruel world. Someone who knows what true kindness truly is. Its like Captain America, Dr. Abraham Erskine chose Steve Rogers for the Super-Soldier program because of his inner character, compassion, and moral integrity rather than physical strength or military obedience.  A person who has always been big and powerful can lose respect for power, whereas a frail person who has known weakness understands the true value of strength, humility, and compassion.
+
+ Title is from 'Another Round of Radical ’Ritas, Please' by Riley! 
+
+ </pre>
+  </details>
+</article>
+
+
+<article class="post">
+  <img src="https://i.pinimg.com/736x/61/85/57/6185570d1927d84e4c2e68dd33a476bb.jpg" alt="">
+  <h2>I'm not just another face</h2>
+  <p class="date">November 10, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
 <i>To ____
-<br>Please read later
-<br>'Cause I don't think I have the heart
-<br>To let you read this now
-<br>But if I had the heart, oh
-<br>You know that I know better
-<br>This isn't how you say aloud
-<br>Oh, say aloud</i>
+Please read later
+'Cause I don't think I have the heart
+To let you read this now
+But if I had the heart, oh
+You know that I know better
+This isn't how you say aloud
+Oh, say aloud</i>
 
- <br><br>What the hell does 'moving on' even mean bro? I cannot for the love of God sleep without medication. I can't sleep without being sound minded, and having a peaceful mind. The quiet of currently being on a sem-break got my past really loud. I'm sure school was drowning out the noise and getting me distracted. A bunch of self-reflection on this blog made me improve a lot. Realizing that I'm not the same person who made those decisions, who experienced those things and that I literally have to let go of those people/objects to continue. Do I remember exactly what happened? No, Its been months now, later on it'll be years. The more I let go of trying to remember the more I forgive myself, and the more those memories fade. Is it nostalgia? Maybe. Blame the psychology or whatever. If others will not love me, then I will love others. </div>
-                </details>
-            </div>
+Listening to Holy Ghost feels like sitting down with two old friends who are finally done hiding behind jokes to tell you how much they’re actually hurting. On their earlier records, Modern Baseball always felt like the soundtrack to messy house parties and overthinking a text message, wrapping real insecurities in self-deprecating humor so the sting wouldn't linger too long. By the time Holy Ghost hits, though, all of that armor is gone. Hearing Jake Ewald open the album with quiet, aching reflections on grief and growing apart—only for Bren Lukens to tear the second half wide open with raw, breathless confessions about addiction and mental health—makes the record feel less like a standard rock album and more like an unfiltered late-night conversation you weren't sure you were supposed to overhear.
 
-         <!-- BLOG POST 1 -->
-         <!-- PASTE IT HERE!!! -->
- <div class="expandable-post">
-          <h2 class="post-title">Your Graduation</h2>
-                <p class="post-preview">November 7, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>"Your Graduation' is the 10th song in their sophemore album 'You're ganna miss it all.' The lyrics are about having the guts to finally let go of someone. After 3 long years of being with, or having feelings for someone, you eventually get exhausted of it and let that person go. Specifically, Brendan Lukens speaks about a toxic person in his life who he’s cut out of his life. The title refers to them graduating to the next phase of their life, in which the singer won’t be a part. This is shown explicitly at the end of the music video, where a girl is talking to Brendan about her problems with little regard for him, wearing a graduation gown and cap. I can't find many sources that explain the song in it's many intricate ways, so I'll do my best. 
+What sticks with you long after the final notes of "Just Another Face" fade out is how deeply personal yet strangely comforting that honesty is. You can feel the weight of growing up in every sudden tempo shift and trembling vocal take, capturing that disorienting moment in your early twenties when the party ends and you’re left alone with your own head. Because the band went on indefinite hiatus shortly after its release, Holy Ghost plays out like a poignant farewell—a reminder that the most enduring records aren't the ones that pretend to have all the answers, but the ones brave enough to admit they’re still trying to survive.
 
-<br><br><i>It's been three whole years of me thinking 'bout you every day
-<br>Sometimes for hours, sometimes in passing </i>
+What the hell does 'moving on' even mean bro? I cannot for the love of God sleep without medication. I can't sleep without being sound minded, and having a peaceful mind. The quiet of currently being on a sem-break got my past really loud. I'm sure school was drowning out the noise and getting me distracted. A bunch of self-reflection on this blog made me improve a lot. Realizing that I'm not the same person who made those decisions, who experienced those things and that I literally have to let go of those people/objects to continue. Do I remember exactly what happened? No, Its been months now, later on it'll be years. The more I let go of trying to remember the more I forgive myself, and the more those memories fade. Is it nostalgia? Maybe. Blame the psychology or whatever. If others will not love me, then I will love others.
+</pre>
+  </details>
+</article>
 
-<br><br>"Three whole years” prior to the release of You’re Gonna Miss It All, MoBo made the song I Think You Were in My Profile Picture Once, which was about him seeing her for the last time at her graduation party, getting drunk and trying to have closure. Much of this song is memories of that night 3 years ago.  One personal take is also the Tears Over Bears reference from their previous album 'Sports'.  There the Jake expresses his feelings of being awkward and not having the courage to confess to a girl. Being only 'friends' with this girl. The two of them has to endure him being awkward for 3 more years until they graduate high school (they're freshmen). 
+<article class="post">
+  <img src="https://i.pinimg.com/736x/e4/7f/46/e47f463052ea56d1d68899c8ed6848c7.jpg" alt="">
+  <h2>Your Graduation</h2>
+  <p class="date">November 7, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+"Your Graduation' is the 10th song in their sophemore album 'You're ganna miss it all.' The lyrics are about having the guts to finally let go of someone. After 3 long years of being with, or having feelings for someone, you eventually get exhausted of it and let that person go. Specifically, Brendan Lukens speaks about a toxic person in his life who he’s cut out of his life. The title refers to them graduating to the next phase of their life, in which the singer won’t be a part. This is shown explicitly at the end of the music video, where a girl is talking to Brendan about her problems with little regard for him, wearing a graduation gown and cap. I can't find many sources that explain the song in it's many intricate ways, so I'll do my best.
 
-<br><br><i>Saw you from the bottom of the staircase
-<br>Stood out for hours as you complained
-<br>About how you haven't seen your friends yet </i>
+<i>It's been three whole years of me thinking 'bout you every day
+Sometimes for hours, sometimes in passing</i>
 
-<br><br>Considering the song title, this is most likely a memory from her graduation party. What’s indirectly implied is that he was really interested in her, but didn’t have the courage to speak up or maybe couldn’t because she was too intoxicated. This really connects to me. Back in 11th grade when I saw her in the bottom of the staircase waiting outside the faculty room. Brings me back.
+"Three whole years” prior to the release of You’re Gonna Miss It All, MoBo made the song I Think You Were in My Profile Picture Once, which was about him seeing her for the last time at her graduation party, getting drunk and trying to have closure. Much of this song is memories of that night 3 years ago. One personal take is also the Tears Over Bears reference from their previous album 'Sports'. There the Jake expresses his feelings of being awkward and not having the courage to confess to a girl. Being only 'friends' with this girl. The two of them has to endure him being awkward for 3 more years until they graduate high school (they're freshmen).
 
-<br><br><i>That you're too drunk to stand and
-<br>You not knowing if you can love him forever</i>
+<i>Saw you from the bottom of the staircase
+Stood out for hours as you complained
+About how you haven't seen your friends yet</i>
 
-<br><br>Often times when people get drunk, the truth comes out on what they’re really thinking. When this girl gets drunk, she admits that she is dating someone, and isn’t sure if he’s the one she wants to end up with. Personally, I have dealt with that feeling of unease about a girl before. I knew it was true, it was just hard knowing I can't do anything about it.
+Considering the song title, this is most likely a memory from her graduation party. What’s indirectly implied is that he was really interested in her, but didn’t have the courage to speak up or maybe couldn’t because she was too intoxicated. This really connects to me. Back in 11th grade when I saw her in the bottom of the staircase waiting outside the faculty room. Brings me back.
 
-<br><br><i>Bullshit, you fucking miss me
-<br>There, I said it, I guess I'll talk to you in a few months </i>
+<i>That you're too drunk to stand and
+You not knowing if you can love him forever</i>
 
-<br><br>I'm too lazy to explain this because its really explained well in a genius post: "1 The woman of Brendan’s desire has told him she doesn’t miss him. In the last lines, she has ranted about her new love interest and Brendan responds with “Bullshit! You fucking miss me,” or 2) she has told him that she does miss him (which would fit with her graduating and moving away) and he’s responding by calling that statement bullshit. Another interpretation is that he texted the girl out of the blue. He’s feeling it off some alcohol so he texts the girl he always thinks about. The narrator gets upset that the girl is being distant and tells her that “bullshit, you fucking miss me,” as the girl plays like hard to get. The narrator then becomes frustrated and says he’ll see her in a few months, implying that she’ll be back in a few months or that the fact that he said it might have sparked something that would end in them not speaking for a long time."
+Often times when people get drunk, the truth comes out on what they’re really thinking. When this girl gets drunk, she admits that she is dating someone, and isn’t sure if he’s the one she wants to end up with. Personally, I have dealt with that feeling of unease about a girl before. I knew it was true, it was just hard knowing I can't do anything about it.
 
-<br><br><i> Sitting drunk on the sidewalk
-<br>I guess I'll get up, I guess I'll go for a walk
-<br>Press my shoes against the pavement
-<br>I swear, this has gotta be the hundredth time I've thought of
-<br>You tonight</i>
+<i>Bullshit, you fucking miss me
+There, I said it, I guess I'll talk to you in a few months</i>
 
-<br><br>He tries to go for a walk to clear his mind and possibly sober up, but he can’t seem to shake her from his thoughts. Dividing this into two events prefaced by “I guess” makes the pace drag and shows his preoccupation and lackluster presence in the moment. Also, directing the attention to his shoes gives the impression that he’s staring at the ground while he walks. That feeling of unease. That place where you just want to get this over with. Its like waiting for your test results, moments before a big presentation, or waiting for a reply from a person.
+I'm too lazy to explain this because its really explained well in a genius post: "1 The woman of Brendan’s desire has told him she doesn’t miss him. In the last lines, she has ranted about her new love interest and Brendan responds with “Bullshit! You fucking miss me,” or 2) she has told him that she does miss him (which would fit with her graduating and moving away) and he’s responding by calling that statement bullshit. Another interpretation is that he texted the girl out of the blue. He’s feeling it off some alcohol so he texts the girl he always thinks about. The narrator gets upset that the girl is being distant and tells her that “bullshit, you fucking miss me,” as the girl plays like hard to get. The narrator then becomes frustrated and says he’ll see her in a few months, implying that she’ll be back in a few months or that the fact that he said it might have sparked something that would end in them not speaking for a long time."
 
-<br><br><i>You weren't the only one who thought of us that way
-<br>I spend most nights awake, wide awake
-<br>I never thought that I, oh, I would see the day
-<br>Where I'd just let you go, let you walk away
-<br>Where I let you walk away </i>
+<i>Sitting drunk on the sidewalk
+I guess I'll get up, I guess I'll go for a walk
+Press my shoes against the pavement
+I swear, this has gotta be the hundredth time I've thought of
+You tonight</i>
 
- <br><br>This is talking about how people can be scared to tell each other how they really feel about each other. He is saying that he had thought of someone as more then a friend but never had the courage to tell them. This keeps him awake at night, thinking about what he should have done. Finally he never thought he would let this person out of his life. This represents having to go through losing people in life, people you cared about, but never told them, so they ended up leaving you.
+He tries to go for a walk to clear his mind and possibly sober up, but he can’t seem to shake her from his thoughts. Dividing this into two events prefaced by “I guess” makes the pace drag and shows his preoccupation and lackluster presence in the moment. Also, directing the attention to his shoes gives the impression that he’s staring at the ground while he walks. That feeling of unease. That place where you just want to get this over with. Its like waiting for your test results, moments before a big presentation, or waiting for a reply from a person.
 
-<br><br><i>Used to call you a crook, called you a bandit
-<br>There ain't no other good damn reason why
-<br>My heart, it would go missing
-<br>For so many months, so I was wishing that you
-<br>That you would stop pretending
-<br>Remember all those countless nights
-<br>When I told you I loved you
-<br>And to never forget it? Oh, just forget it </i>
+<i>You weren't the only one who thought of us that way
+I spend most nights awake, wide awake
+I never thought that I, oh, I would see the day
+Where I'd just let you go, let you walk away
+Where I let you walk away</i>
 
-<br><br>She stole his heart as per him calling her a thief/bandit. This represents how you can change as a person. The author has told someone he loves her, but now he is just looking back at it as a memory from when they were happy. This part is the only part of the whole ModernBaseball's discography where it features the vocals of Sean Huber, the drummer.
+This is talking about how people can be scared to tell each other how they really feel about each other. He is saying that he had thought of someone as more then a friend but never had the courage to tell them. This keeps him awake at night, thinking about what he should have done. Finally he never thought he would let this person out of his life. This represents having to go through losing people in life, people you cared about, but never told them, so they ended up leaving you.
 
-<br>This song means so much to me. It was there when I needed it the most in the perfect time of my life. I'm sure its the same for most people too as it's one of their popular songs. It's a modern pop-punk and emo masterpiece. I don't think emo will be the same without ModernBaseball. 
+<i>Used to call you a crook, called you a bandit
+There ain't no other good damn reason why
+My heart, it would go missing
+For so many months, so I was wishing that you
+That you would stop pretending
+Remember all those countless nights
+When I told you I loved you
+And to never forget it? Oh, just forget it</i>
 
- </div>
-                </details>
-            </div>
+She stole his heart as per him calling her a thief/bandit. This represents how you can change as a person. The author has told someone he loves her, but now he is just looking back at it as a memory from when they were happy. This part is the only part of the whole ModernBaseball's discography where it features the vocals of Sean Huber, the drummer.
+This song means so much to me. It was there when I needed it the most in the perfect time of my life. I'm sure its the same for most people too as it's one of their popular songs. It's a modern pop-punk and emo masterpiece. I don't think emo will be the same without ModernBaseball.
+</pre>
+  </details>
+</article>
 
-         <!-- BLOG POST 1 -->
-         <!-- PASTE IT HERE!!! -->
- <div class="expandable-post">
-          <h2 class="post-title">2 beers in</h2>
-                <p class="post-preview">October 31, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p><br>This week's topic: My experience with alcohol. I used to be a major teetotaler. I couldn't stand the thought of drugs/Alcohol. My family wasn't too shy about it either, constantly offering me drinks every family gathering. My first drink was jack 'n coke on the Christmas eve 2023. Not bad actually. tasted like a bland coke more than anything but didn't really made me tipsy nor drunk. Everyone was constantly pressuring me including my siblings and cousins. last year's Christmas was a disaster though. I drank 9 bottles in an hour. I don't even know why. I tasted like shit.  maybe I just wanted to get my mind off things about senior high school. 
+<article class="post">
+  <img src="https://i.imgur.com/Qms69p3.jpeg" alt="">
+  <h2>2 beers in</h2>
+  <p class="date">October 31, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+This week's topic: My experience with alcohol. I used to be a major teetotaler. I couldn't stand the thought of drugs/Alcohol. My family wasn't too shy about it either, constantly offering me drinks every family gathering. My first drink was jack 'n coke on the Christmas eve 2023. Not bad actually. tasted like a bland coke more than anything but didn't really made me tipsy nor drunk. Everyone was constantly pressuring me including my siblings and cousins. last year's Christmas was a disaster though. I drank 9 bottles in an hour. I don't even know why. I tasted like shit. maybe I just wanted to get my mind off things about senior high school.
 
- <br><br>But the more you drink the more nauseated you get which can explain people loosing their balance and vomiting. One think I've also noticed is your perception of time. It staggers your sense of time. Imagine your mind is a giant timeline in a video editor, cut every 5 seconds for a duration of 2 seconds. That's how it feels. It feels like time is jumping, things you notice from a glance or subconsciously takes more brainpower and focus now and if you let it drift away you get knocked out. Once I left the table to try to sleep. I couldn't. The amount of nausea I experienced that night was ungodly. I left the bed to throw up in the bathroom to take a piss and I ended up trashing it. I personally did not remember my puke going other than the hole of the toilet but my sister who also got up in the middle of the night to piss described it as a horror show with puke all over the walls and floor. That's how it changes your memory and sense of time. You don't remember that shit because in your mind, It didn't happen. 
+But the more you drink the more nauseated you get which can explain people loosing their balance and vomiting. One think I've also noticed is your perception of time. It staggers your sense of time. Imagine your mind is a giant timeline in a video editor, cut every 5 seconds for a duration of 2 seconds. That's how it feels. It feels like time is jumping, things you notice from a glance or subconsciously takes more brainpower and focus now and if you let it drift away you get knocked out. Once I left the table to try to sleep. I couldn't. The amount of nausea I experienced that night was ungodly. I left the bed to throw up in the bathroom to take a piss and I ended up trashing it. I personally did not remember my puke going other than the hole of the toilet but my sister who also got up in the middle of the night to piss described it as a horror show with puke all over the walls and floor. That's how it changes your memory and sense of time. You don't remember that shit because in your mind, It didn't happen.
 
-<br><br>The hungover lasted over a day. With some medication I barely got over the trip home. In my personal opinion, shit is not worth it dawg. If I'm depressed or need some cope, I'd rather sleep or play Valorant all day. I know on some science stuff that its scientifically addicting, but to each their own I guess. Title is from Free Throw song.  
+The hungover lasted over a day. With some medication I barely got over the trip home. In my personal opinion, shit is not worth it dawg. If I'm depressed or need some cope, I'd rather sleep or play Valorant all day. I know on some science stuff that its scientifically addicting, but to each their own I guess. Title is from Free Throw song.
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.imgur.com/HpJwRgR.jpeg" alt="">
+  <h2>I'm not sad anymore, I'm just tired of this place</h2>
+  <p class="date">October 25, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+The song "My Last Semester" serves as lead singer and lyricist Dan "Soupy" Campbell's way of sharing his college experience. The lyric "I'm not sad anymore, I'm just tired of this place" has become a slogan for The Wonder Years frontman. Campbell explains that while he initially thought he had beaten his issues, struggling with depression or anxiety means you never truly win; instead, you always carry it with you and the real point is to keep fighting. Ultimately, he realized that the line "I'm not sad anymore" was not a victory speech, but rather a battle cry.
+
+This song really stood up to me and why I love emo music so much. It tackles topics that I not only relate to but also see myself in. These songs and words are the only things that makes sense to people like me who listens to these. So much of the world is so unfair, untreated, cruel, and these sounds and tempo are the only resting place for me this world.
+
+I've always cherished my time commuting between home and campus. Its that time I can just have to myself. I can't play with my phone, I'll get motion sickness. Its me and music. Me alone.
+
+<i>I'm not sad anymore, I'm just tired of this place
+The weight of the world would be okay
+If it would pick a shoulder to lean on
+So I could stand up straight</i>
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.imgur.com/a93Ftzm.jpeg" alt="">
+  <h2>To my: Anathema</h2>
+  <p class="date">October 19, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+I think I've always undermined my failures of my life. Of course I'm not ganna list them one by one, but to those that I remember, I know that you've haunted me for years, and I'm okay living with the past. Maybe deep down, I do believe that I am a failure. I have more failures and mistakes than I will ever make achievements. Every single one hurts my soul. Every one of them. Who do I apologize? To my parents? Myself? To the world? Even if fate has a finger to point, I wouldn't have the courage to say it; I'm sorry. If I make the smallest achievements, its a triumph I will cherish.
+
+This year I decided not to go sign up at The Guild, student publication for BPSU main campus. Why? I don't know either. Mostly for the reason that I don't have a reason to join. Back in grade 9, they didn't have a student to compete and they nominate students with the slightest ounce of writing skills (noah fence), and I joined back in senior high school because a friend dared me and payed me as a joke. I kept joining because I was obligated to join again because I got to compete in regionals. Now that no one really cares, I don't really have a reason to. Skills and opportunities wasted? Maybe. I'll think about it next year. I still want to write though.
+
+<i>Personhood has always been so strange.</i> I always reminisce having the same feeling I had back in elementary and high school. I'm glad I got to go home from school to watch Minecraft Youtubers without a care in the world. I'm glad I got to experienced High School romance. I'm glad I got to have a best friend. I'm glad I got to have a loving friend group. Most of these are gone. Those days are gone. They really are. I know that their not coming back, both physically and those momentous feelings of eudaimonia. I'm glad I experienced those things. Those moments of laughter and joy rooted in loyalty and love. I grieve those moments are gone. An abyss that my limited memory will never reach.
+
+This year I don't want to focus on numbers, grades, and physical things. I've realized that sometimes we're so focused on things we want that we forgot to appreciate what we have. To live in the moment and experience working towards an attainable goal. This is what my personhood is.
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.imgur.com/0Yu5gNq.jpeg" alt="">
+  <h2>My Plans for Movember</h2>
+  <p class="date">October 11, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+Movember is an annual global charity event held during the month of November to raise awareness and funds for men's health issues, particularly prostate cancer, testicular cancer, and mental health. Participants, known as "Mo Bros," begin the month clean-shaven and grow mustaches for 30 days to act as walking billboards that spark important conversations.
+
+Although the initial challenge is either growing out a mustache or run 60km in a month, which is 2.5k~ steps everyday. I would like to do it 60km every 2 weeks to honor the 60 men that commit suicide every hour in the world. The challenge would need me to walk about 6k~ steps everyday. I would do this every week but I don't leave my house on weekends.
+
+Why am I doing this? Well, partly because mom jeans made a song about it titled after it. Its such a beautiful song and mainly for advocating mental health.
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.imgur.com/ucDV0QX.jpeg" alt="">
+  <h2>Where I want to be still seems a thousand miles away</h2>
+  <p class="date">September 30, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+Lately I've been thinking a lot about what happened. I still remember all the words and insults they threw at me back then. I've heard conversations, I've seen notes in the wall, and I've seen chats that really hurt by feelings. I cried a lot being sorry about myself, and wanting to apologize to people I didn't have the courage to talk to. Makes you think that people are just bantering about life. To them, its just a passing conversation. I do think I did a lot of wrong things. I don't know if that makes me an awful person or someone who doesn't deserve things in life. I blamed myself for a lot of things, because the people and the things around me pointed on a single person; me. I don't inherently think that those people are evil or wrong, but to each their own.
+
+I feel sick, exhausted and nauseous. Maybe I'll take a day off again. I feel like its my feelings are interfering with my physical again. I just want to be still for a second and rest.
+
+title is from <i>'Note to Self'</i> by modern baseball.
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.pinimg.com/736x/fd/9a/8a/fd9a8a1a6440dba6ac306b2d017979c9.jpg" alt="">
+  <h2>The Corner's Dillema</h2>
+  <p class="date">September 26, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+"The Corner’s Dilemma" by Midwest emo band Free Throw captures the suffocating reality of social anxiety and the overwhelming urge to retreat. The song’s central metaphor of the "corner" represents both a physical attempt to escape a crowded room and a psychological trap built by panic. Through vivid imagery of stepping outside for air only to find more people, lyricist Cory Castro illustrates how anxiety deprives a person of any true refuge, forcing a reliance on alcohol and emotional isolation as temporary coping mechanisms that ultimately deepen the sense of loneliness.
+
+That song is such a good way to encapsulate a feeling of a part of anxiety, wanting to escape but being too afraid to leave. I can see that most of my co-peer facilitators already new a lot of people in the peer facilitator group. Say what you will but that kinda makes me feel out of touch. Unlike them, I have to make friends with them from zero. I guess I <i>am</i> an adult now. I cant really say that I'm too shy to interact with people. I just want to make friends. People I can feel safe going to.
+
+Beyond the immediate sensory overload, the song probes into deeper existential dread and the exhausting performance of appearing "okay." Castro wrestles with the fear of wasted time, questioning whether dedicating his life to music while drinking heavily has yielded growth or merely left him as a "shell of a person." The lyrics highlight the tragic barrier created when someone lies to concerned friends to mask their pain, turning self-preservation into total alienation and making the simple desire to feel like a "normal person" seem impossible.
+
+Every time I enter that office I feel somewhat overwhelmed. Thankfully some are really freindly to me, which makes the experience more welcoming safe. I don't know what to say but I guess this feeling of anxiety or dilemma will forever be within me. Its just a matter of how strong it is.
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.pinimg.com/736x/20/95/89/2095898d16d0b8e493992f9755c22e83.jpg" alt="">
+  <h2>Lately, it's been getting late but I'm not tired</h2>
+  <p class="date">September 20, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+I want to reflect on 'Cinco De Mayo Shit Show' by Marietta. Its from their album Summer Death released on 2013. This is a beautiful song in many perspectives. The song is about existing seemingly without purpose. The lyrics deal with topics like distracting oneself from meaninglessness and how strange it is to be a person at all.
+
+<i>Lately, it's been getting late but I'm not tired
+And no thanks to
+Sleepless nights spent burning with desire
+So I'll get in my car
+
+We drove to the shoreline with the check engine light on
+We slept in a spare room, sparing no thoughts for our friends
+And we're all going straight to Hell for all the lies we tell ourselves</i>
+
+This reflects on the state of aimlessness and blank mind that we can have just to escape reality. Its one of those restless nights, impulsive decisions, regret, and personal alienation. The fact that we know its a problem, but still went with it ruminate something I've also experienced. Escapism and the painful self-awareness of ignoring life's warning signs and personal guilt.
+
+<i>Last night, I wanted to leave all my friends out
+Desperate chance dragged me out of the sand
+But chance's certain way of getting stuck
+On one small desperate action robbed me of all my good luck
+Why did I think I could make it better now?
+Why did I think I could keep my feet on the ground?</i>
+
+Basically, the singer is trapped in a mental pinball machine of self-loathing, bouncing between wanting to ghost everyone who gives a damn and accidentally surviving their own brain. They are wrestling with that classic young-adult identity crisis where you feel like a total impostor in your own life and relationships.Even when a lucky break pulls them back from the edge of a self-destructive spiral, they refuse to take any credit for it. They treat every brief moment of mental clarity like a fluke rather than actual personal growth. In the end, it is a heavy mix of learned helplessness, convinced they are hardwired to be alone, totally unworthy of a softer life, and just waiting for the next inevitable crash while secretly longing for things to change.
+
+<i>If I wake up and accidentally crawl into your arms It's nothing
+personal, personhood has always seemed so strange
+Oh-oh-oh
+Why do things always have to go and change?
+Oh-oh-oh
+Be better off if things just stayed the same
+If I freak out and crash my fucking car into your house
+Of course it's personal, personhood has made me feel this way</i>
+
+The singer longs for intimacy, but its feels so unfamiliar because they spent so long feeling bad for so long. They don't know how to build up their relationships to a comfortable place of connection. The idea and experience of change has always been something humans have struggled to cope with. Attachments are formed and bonds that seemed unbreakable crumble before you and you’re left searching for the pieces in new ones.
+
+<i>I'm getting too old for this shit
+I'm throwing fits and acting like a kid again</i>
+
+An oxymoron with being frustrated with ones self. The simultaneous feelings of exhaustion and frustration that comes with the song.
+Next topic is probably about The Ghost of You, Feeling not Found, Note to Self, or some other songs/albums.
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.pinimg.com/736x/bd/dc/52/bddc525b4810863869a6a6797aea8d58.jpg" alt="">
+  <h2>Are you hiding or Have I abandonded you?</h2>
+  <p class="date">September 18, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+I'm a bit of a loner if I ain't ganna lie. I think its best for me to meet new people while I'm still at it. Our Class mayor is lowkey a good dude. I was alone waiting for a tricycle and I didn't want to pay a lot for a lone ride so maybe I could still get other students to go with me. When I sat there, god, no one went with me. thankfully he was there so sit with me but that meant he would go without his friends. He asked right before taking off and they said that they would go together. man, do I feel bad? Maybe, but I appreciate what he did there. Maybe he just felt trapped in the moment and couldn't go back. He's a kind person either way, not really thinking, and just decided to accompany me.
+Shoutout to dale as well for safe guarding my phone while I was gone in class. Ts is avoidable too if our prof just excused me sa laboratory checking. I hope I can still catch up. Hiraphirap ng mga quiz, mga lab work lang yung pagasa ko.
+title is from ModernBaseball's 'hiding' on their album 'Holy Ghost'.
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.pinimg.com/736x/9b/1f/57/9b1f57fbbe422a56c6d1534babe57cf1.jpg" alt="">
+  <h2>The Brighest Days are Few and Far Between</h2>
+  <p class="date">September 14, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+Origami Angel's 2023 mixtape and mini "album" has really grown up on me. the two members has a reputation on high-octane genre shifts, hyper-specific regional pride, and emotional transparency. The Brightest Days, the Washington, D.C. duo, comprising singer/guitarist Ryland Heagy and drummer Pat Doherty, delivers a project that acts as both a summer soundtrack and a deeply felt exploration of place, mental health, and connection.
+At its heart, The Brightest Days explores the friction between outward sunshine and internal anxiety. The mixtape frames the summer season not as an escape from existential dread, but as the backdrop against which that dread occurs. Lines detailing seasonal depression, isolation, and social overwhelm are packaged alongside infectious melodies, creating a push-and-pull dynamic where joy and grief coexist.
+The message of The Brightest Days strikes a unique chord with me, largely because it subverts typical summer tropes while addressing mental health with unflinching honesty. How it affects listeners and how a person typically reacts comes down to a mix of psychological validation, sonic catharsis, and production dynamics
+The Brightest Days (The title track, not the album), which opens the titular mixtape with an acoustic ukulele intro and softer chorus vocals than are typical for the band. The song was the second written for the album and among the first recorded tracks, and sets the tone for the rest of the record. Threads from The Brightest Days" are woven throughout, from the opening lyrics circling back to bookend the album as the final lines of the last track, Few and Far Between. I think most artists doesn't give the conclusion and introduction to an album like Origami Angel does. They know exactly how to end an album. If you have any experience with Creative writing, or journalism, There's this technique called "circular conclusion." This is where concept of finishing what you started off comes from. If you start a lead or introduction, you must use the exact same words, phrases, and narrative in the conclusion. This gives the feeling of completeness in the conclusion while giving a hook and drive to read more in the introduction. I can only name a few artists who does this. Of course this is not mandatory for a good enough conclusion, but as someone who enjoys albums, not just songs, it gives it a nice and satisfying ending. You can also see this in their other albums like Somewhere City, Gami Gang, and Feeling Not Found..
+
+Best regards,
+-Andy
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.imgur.com/29tpIAV.jpeg" alt="">
+  <h2>To my lord and savior: Linus Torvalds</h2>
+  <p class="date">September 29, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+I’m sure all of us here have used windows before. Whether on a physical personal computer (PC) or on a laptop. In fact, people never really thought of changing into a different operating system? What is an operating system? Well, it's Windows. Windows is both the company name and the operating system itself. It is the core software that runs the whole computer. The main reason why Windows is so relevant in this modern day and age is because it is pre-installed in almost every computer in the world. If people do have the choice of choosing Windows, macOS (Apple), or Linux operating systems. Why is Windows so dominant even though people do have a choice?
+The main reason why people just stick to Windows, even though it is a proven slow and inefficient OS, is for many reasons. According to many online discussions about tech, people seem to have a stigma against Windows because of the forced updates, intrusive bloatware, aggressive advertising, and a loss of user control over the operating system. Linus Torvalds, considered one of the greatest programmers and software engineers of all time, noted that people don’t want to switch to an operating system of their choice because they don't want to. They stay because it's what they already have. Switching is a complicated and time-consuming process. Unless you are a small percent (6.4%) of the population that uses a computer, you stick to an OS because it's what’s given to you.
+One more reason is that these big companies (Apple and Microsoft) already own most of the market for computers. Of course, people would build programs that are compatible with Windows and macOS. Why would a developer create a version of their program for a small percentage of their users anyway? It's a timely effort with little demand. A path not worth the effort for programmers with limited time and money. This goes with other big computer manufacturers too. Dell, Intel, Nvidia, AMD, and others build their computers bundled with Windows. These computers lack freedom and customizability, because using them means agreeing to terms and conditions of the companies; people do not have a choice when it comes to programming their own system.
+Yes, these companies do have control over personal and sensitive data. Of course they are protected by government laws and protection acts, but agreeing to the terms and conditions that people dont read, they already sign up for collecting data and information to be shared with other companies masked by the excuse of “more accurate advertising.” Go ahead and search something up in Shopee and see the same product advertised to you on Facebook. It's in their terms and conditions to collect user data. Why is this a problem? Because people don’t usually read 50-page terms of conditions, people are not aware of data collection. In my opinion, people should be aware that other people can see their private data. There are many other options for OS other than Windows and MacOS that do not collect data, like Linux and GNU-based operating systems, but as said before, people just use the system they are given.
+To summarize, big companies like Microsoft and MacOS are proven to be slow, predatory, and sensitive to sensitive and private user data and take advantage of their popularity and dominance over the PC market in order to control the digital world. I believe big companies who have a monopoly on the digital market are praying for people's tech illiteracy. People should be able to choose against the norm. Choose trusted and community-led software like Linux and non-proprietary software and be free. As Ritchard Stallman, creator of the GNU Project, once said, a mass collaboration initiative created to build an operating system, rooted in the moral imperative that computer users deserve absolute control over their digital tools, “If the users don't control the program, the program controls the users."
+
+Resources
+https://www.youtube.com/shorts/pAh5SgZpMGk - Linus Torvads about the pc and android market
+https://www.britannica.com/biography/Richard-Stallman - All about ritchard stallman and the GNU Project.
+https://www.reddit.com/r/opensource/ - a community lead forum about the practice of publishing digital resources publicly alongside their source code or source files, enabling use, study, modification, and redistribution.
+
+Best regards,
+- Andy
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.pinimg.com/736x/e4/7f/46/e47f463052ea56d1d68899c8ed6848c7.jpg" alt="">
+  <h2>I fear there might not be "another one"</h2>
+  <p class="date">August 13, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+There's a clear difference between trying to achieve your goals and trying to be someone that you're not. You're identity is something you can't change. It's the environment that changes you. Most of my pent up feelings came from me not being satisfied for who I am. I'm always being tangled up with being someone and being someone with achievements. I'm always tied to the scores I get. The grades I score. The awards that I achieve. I Always forget why I started it all; helping others.
+Most of my happiness comes from school. The pandemic left me in a place where I always try not to come back from. Of course, working hard comes with awards, praise, and complements, but that's not the reason I started it in the first place. I was never that person.
+"Re-Do" is the opening track on Modern Baseball's 2012 debut album, Sports. The song is about wanting a fresh start or a "do-over" in a relationship and in social interactions, capturing feelings of anxiety, overthinking, and the awkwardness of trying to express one's feelings properly. Maybe I do want a re-do. A second chance perhaps. But in reality, we don't get a second chance, we never do. Call it cope or whatever, but my life is not changing anytime soon.
+
+Best regards,
+- Andy
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.pinimg.com/736x/3e/42/95/3e42955d7f565bc8e766cc3762fbbf18.jpg" alt="">
+  <h2>My stance in AI with school and academic work</h2>
+  <p class="date">July 27, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+Who would've known that Using Artificial Intelligence Would Make your Intelligence Artificial. I know that sounds so "Albert and Einstein" type shit but hear me out. I sincerely believe that people and the youth today have been more reliant on AI. Of course, you're going to be inherently more stupid if you use AI for every homework and laboratory activity. It's an easy way out for most students and workers especially to students who knows how to mask the fact that they used AI.
+Look, things might not change if you make the AI do assignments or activities that you already understand. However, there's always development and growth in the fact that you thought and written everything yourself. It's not just about a means to an end. That path of struggle with doing it with yourself will always be a path for YOU to take. It's an assignment, test, quiz, activity, work that over your whole life that YOU chose. At the end of the day, its your fight against yours.
+
+Best regards,
+- Andy
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.pinimg.com/736x/cb/26/10/cb2610a7d3e3c0144277dc4a62fe971e.jpg" alt="">
+  <h2>Facebook and Instagram Stories</h2>
+  <p class="date">July 27, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+One thing that always bugs me the wrong way is the fact that no one ever greets my birthday by posting it to their stories. Makes me want to delete all my social media accounts. I don't think any of my friends ever did that to me, but they do that to each other whether or not the person is active on their accounts. Maybe they know that I'm just not that person to post? I don't know what that means but I try to ignore it especially in my birthday.
+I don't know what my reaction will invoke in me but that means a lot. I don't think my friends and family are proud or aware that I'm not a big part of anything. Not a big part of the friend group, family, or any social category. I'm just "that guy" that you CAN invite to the gathering, but you don't have to. I don't contribute too much as well. You don't have to make an IG story or notes, but thank you, even if you just greeted me.
+I don't think I'm special enough to anyone for people to even make an Instagram story for me :|
+
+Best regards,
+-Andy
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.pinimg.com/736x/fe/34/73/fe3473351bc8fb39a3fa7c7f47c8c52b.jpg" alt="">
+  <h2>I'm not okay (I promise)</h2>
+  <p class="date">July 25, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+Lately I've been asking the same question to myself. When I got interviewed for Peer Facilitators, the person asked me if I was sound-minded. You can't pour from an empty cup; you can't help others if you can't help yourself. Am I okay? never really asked myself that. Never really thought of it really. I don't know. Maybe? Have I really "moved on" from high school? I might not really treat myself lightly, but I know that I'm lost. I don't know where to go in life. I want to go somewhere, but I don't think that somewhere in life is a life that I can have happiness.
+
+Best regards
+- Andy
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.pinimg.com/736x/6f/39/06/6f390687e41050bdb14287fb3c68af71.jpg" alt="">
+  <h2>[WIP] Somewhere City</h2>
+  <p class="date">July 13, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+The album, 'Somewhere City' by Origami Angel is their first debut LP that redefined the very concept of 5th-wave emo concept albums. This essay is a reflection and dissection's of Origami Angel's album and the significance of it. In the modern age, the wave of the pre-defined "emo" stereotype is dead. Most common people would think of a Gerard Way 2007 sweeping side bangs and baggy jeans as well as black eye-liner. Couple that with a dark and cringe attitude about hating the color pink, and we have the common "emo" stereotype. However, that main-stream look is now at the past. Emo as a genre is now about combining genres, styles, and other creative outputs.
+
+Welcome to....
+To start off the album, 'Welcome to...", as the title suggests, someone or something is taking us somewhere. The intro riff creates a nostalgic and calming aura just like visiting an old childhood town. Then, the first few words of the song reassures the listeners. Its something we all want to hear from a friend or family member: "When I feel so lost. Without a plan or a purpose, a cent or a dollar, or even a cause. I know where I need to go to feel better, Somewhere that I know that I'll always belong. " Its hinting on a place. Somewhere that the speaker feel safe when feeling like they don't have a purpose, or cause. A place of reassurance. It only appears when it needs you the most.
+This really reminds me of the "Room of Requirement" in Harry Potter, the room only appears only when needed. If you watched the Harry Potter Films, you know that when Dolores Umbridge banned practical magic, Neville Longbottom discovered the room to give the students a safe space to practice defensive spells and the students used it against Umbridge. This feels the same. Moments later in the song, the line "The city never lets me down" plays over and over again. The harmony is very catchy and feeling out like the speaker is singing along with others as they invite others in this "city" that only appears only when we feel down, rejected, or purposeless.
+
+24 Hr Drive-Thru
+The title describes itself. Its about a song inviting a friend to a drive-through when said friend is feeling sad. The song is very catchy. With a very funky and fast instrumental part near the end. Its a summer, road-trip type of song. The unique thing about this song is that it references real world places. "All you need to do is call me. And I'll take Kenilworth Avenue to 193 and we can get fries under dark stormy skies". Kenilworth Avenue is a road in College Park, Maryland, in the DMV area of the United States that Origami Angel is based out of. The writer is taking Kenilworth to get to Maryland’s Route 193, a major highway that cuts through the state and is a primary access point to the University of Maryland. Along the way the speaker seems to imply that they will pick up the person the song is speaking to, and they will then drive together to enjoy some late-night cuisine at the song’s namesake, a 24 Hour drive thru.
+
+666 flags
+</pre>
+  </details>
+</article>
+
+<article class="post">
+  <img src="https://i.pinimg.com/736x/c0/12/16/c01216ab3947e6be4d4d1c15139c0e87.jpg" alt="">
+  <h2>The Ghost of Marianos</h2>
+  <p class="date">June 28, 2026</p>
+  <details>
+    <summary>Read</summary>
+<pre class="entry">
+My first week of college passed me like it was yesterday. First day I met a friend in the jeep. Me, being awkward as fuck didn't say a single thing after the "Kamusta na." Man... Am I over thinking it? I hope everyone knows ganyan lang ako. I'd rather not do anything. Be silent. I promise that I'm just like that and I sure hope that they know and have perfected that I'm just generally awkward.
+
+My first week in college went great. Great as in nothing much happened. I still do not know 99% of the people in my class. Although I don't intend to, I'll be normal to know them as the school year goes on. I didn't really care that much. I don't intend to. I want to stay out of the spotlight and do nothing. Maybe its trauma that happened from Grade 11-12, but the more I'm out of it, the safer I feel. Thankfully I found out that I have a friend in the same course and class as me, Dale. Man, shoutout to Dale. I would have been lost without his extroverted ass. I'm forever in dept to him.
+
+Following the reasons I want to stay out of the spotlight: In college, no one knew who I am (for the most part), so I can be anything I want to be (Finally). For most of my senior High School years, I just wanted to disappear. Gone. Everything hurts so much inside that classroom. Although I grew as a person (for the most part). I lost so much in just those two years: myself. I was so confident, cheerful, without a care in the world. Mental health drains you. I didn't really realize it back then, but it was a decline from the moment I step foot in those walls. Something I learned is that depression, self-hatred, and problems with myself does not happen on an instant. It doesn't happen on a single break-up text, or a hurtful insult. It happens overtime. And when you do notice it, it hurts so much.
+
+Do I regret what the fuck happened in the last two years? If I was to answer that the day of my high school graduation, absolutely yes. Because quite frankly I was stupidly and hilariously blinded by love. If I was to go back and meet myself on February 15th, 2025, I would beat the living shit out of me.
+
+Summer vacation started and I locked myself inside my room. Didn't go out. Just by myself. I told myself I would one, focus on my part-time job, and two, work on myself. I declined every offer I got to hang out with friends (no offence) and left myself inside. I just didn't want to be anybody anymore. If I was going to be in college, I had to learn to be myself. I want to explore more about this topic but unfortunately this is getting out of topic, so I am going to leave this in a separate post.
+
+College is such a mixed bag. I see myself in some of my classmates. Some who raises their hand in every question to get as much points as possible, I used to be like that in my grade 8-9 classes when I started taking school seriously. Some, having an intimidating stare and would rather sit in the back of the room and talk to no one, me as of lately. Maybe I just view myself that has gone through a lot, but I frankly just don't give a fuck anymore. Being myself and not letting anyone change me is my safety rule. I try to ignore the aspects I see in someone that I relate to or envy. Because those are some of the things that makes me want to be something that I don't want to. I want to be myself, someone who choses what they are. Because most of the time, it's me VS me. Most of my life after getting a degree, job, or even a family, I'm going to be alone making those little chooses. I want to see a future where I see myself.
+
+Best regards,
+Andy
+</pre>
+  </details>
+</article>
+
+</main>
+
 </div>
-                </details>
-            </div>
-
-         <!-- BLOG POST 1 -->
-
-         <!-- PASTE IT HERE!!! -->
- <div class="expandable-post">
-          <h2 class="post-title">I'm not sad anymore, I'm just tired of this place</h2>
-                <p class="post-preview">October 25, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>The song "My Last Semester" serves as lead singer and lyricist Dan "Soupy" Campbell's way of sharing his college experience. The lyric "I'm not sad anymore, I'm just tired of this place" has become a slogan for The Wonder Years frontman. Campbell explains that while he initially thought he had beaten his issues, struggling with depression or anxiety means you never truly win; instead, you always carry it with you and the real point is to keep fighting. Ultimately, he realized that the line "I'm not sad anymore" was not a victory speech, but rather a battle cry.
-
-<br><br>This song really stood up to me and why I love emo music so much. It tackles topics that I not only relate to but also  see myself in. These songs and words are the only things that makes sense to people like me who listens to these. So much of the world is so unfair, untreated, cruel, and these sounds and tempo are the only resting place for me this world. 
-
-<br><br>I've always cherished my time commuting between home and campus. Its that time I can just have to myself. I can't play with my phone, I'll get motion sickness. Its me and music. Me alone. 
-
-<br><br><i>I'm not sad anymore, I'm just tired of this place
-<br>The weight of the world would be okay
-<br>If it would pick a shoulder to lean on
-<br>So I could stand up straight</i>
-</div>
-                </details>
-            </div>
-
-         <!-- BLOG POST 1 -->
-
-           <div class="expandable-post">
-          <h2 class="post-title">To my: Anathema</h2>
-                <p class="post-preview">October 19, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>I think I've always undermined my failures of my life. Of course I'm not ganna list them one by one, but to those that I remember, I know that you've haunted me for years, and I'm okay living with the past. Maybe deep down, I do believe that I am a failure. I have more failures and mistakes than I will ever make achievements. Every single one hurts my soul. Every one of them. Who do I apologize? To my parents? Myself? To the world? Even if fate has a finger to point, I wouldn't have the courage to say it; I'm sorry. If I make the smallest achievements, its a triumph I will cherish. 
-
-<br><br>This year I decided not to go sign up at The Guild, student publication for BPSU main campus. Why? I don't know either. Mostly for the reason that I don't have a reason to join. Back in grade 9, they didn't have a student to compete and they nominate students with the slightest ounce of writing skills (noah fence), and I joined back in senior high school because a friend dared me and  payed me as a joke. I kept joining because I was obligated to join again because I got to compete in regionals. Now that no one really cares, I don't really have a reason to. Skills and opportunities wasted? Maybe. I'll think about it next year. I still want to write though.
-
-<br><br><I>Personhood has always been so strange.</I> I always reminisce having the same feeling I had back in elementary and high school. I'm glad I got to go home from school to watch Minecraft Youtubers without a care in the world. I'm glad I got to experienced High School romance. I'm glad I got to have a best friend. I'm glad I got to have a loving friend group. Most of these are gone. Those days are gone. They really are. I know that their not coming back, both physically and those momentous feelings of eudaimonia. I'm glad I experienced those things. Those moments of laughter and joy rooted in loyalty and love. I grieve those moments are gone. An abyss that my limited memory will never reach. 
-
-<br><br>This year I don't want to focus on numbers, grades, and  physical things. I've realized that sometimes we're so focused on things we want that we forgot to appreciate what we have. To live in the moment and experience working towards an attainable goal. This is what my personhood is.
-</div>
-                </details>
-            </div>
-
-         <!-- BLOG POST 1 -->
-          <div class="expandable-post">
-          <h2 class="post-title">My Plans for Movember </h2>
-                <p class="post-preview">October 11, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>Movember is an annual global charity event held during the month of November to raise awareness and funds for men's health issues, particularly prostate cancer, testicular cancer, and mental health. Participants, known as "Mo Bros," begin the month clean-shaven and grow mustaches for 30 days to act as walking billboards that spark important conversations.
-
-<br><br>Although the initial challenge is either growing out a mustache or run 60km in a month, which is 2.5k~ steps everyday. I would like to do it 60km every 2 weeks to honor the 60 men that commit suicide every hour in the world. The challenge would need me to walk about 6k~ steps everyday. I would do this every week but I don't leave my house on weekends.
-
-<br><br>Why am I doing this? Well, partly because mom jeans made a song about it titled after it. Its such a beautiful song and mainly for advocating mental health.  
-</div>
-                </details>
-            </div>
-
-         <!-- BLOG POST 1 -->
-<div class="expandable-post">
-          <h2 class="post-title">Where I want to be still seems a thousand miles away</h2>
-                <p class="post-preview">September 30, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p> Lately I've been thinking a lot about what happened. I still remember all the words and insults they threw at me back then. I've heard conversations, I've seen notes in the wall, and I've seen chats that really hurt by feelings. I cried a lot being sorry about myself, and wanting to apologize to people I didn't have the courage to talk to. Makes you think that people are just bantering about life. To them, its just a passing conversation. I do think I did a lot of wrong things. I don't know if that makes me an awful person or someone who doesn't deserve things in life. I blamed myself for a lot of things, because the people and the things around me pointed on a single person; me. I don't inherently think that those people are evil or wrong, but to each their own. 
-
- <br><br>I feel sick, exhausted and nauseous. Maybe I'll take a day off again. I feel like its my feelings are interfering with my physical again. I just want to be still for a second and rest.
-
-<br><br>title is from <i>'Note to Self'</i> by modern baseball.  
-</div>
-                </details>
-            </div>
-
-         <!-- BLOG POST 1 -->
-
-<div class="expandable-post">
-          <h2 class="post-title">The Corner's Dillema</h2>
-                <p class="post-preview">September 26, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p> "The Corner’s Dilemma" by Midwest emo band Free Throw captures the suffocating reality of social anxiety and the overwhelming urge to retreat. The song’s central metaphor of the "corner" represents both a physical attempt to escape a crowded room and a psychological trap built by panic. Through vivid imagery of stepping outside for air only to find more people, lyricist Cory Castro illustrates how anxiety deprives a person of any true refuge, forcing a reliance on alcohol and emotional isolation as temporary coping mechanisms that ultimately deepen the sense of loneliness.
-
- <br><br>That song is such a good way to encapsulate a feeling of a part of anxiety, wanting to escape but being too afraid to leave. I can see that most of my co-peer facilitators already new a lot of people in the peer facilitator group. Say what you will but that kinda makes me feel out of touch. Unlike them, I have to make friends with them from zero. I guess I <i>am</i>  an adult now. I cant really say that I'm too shy to interact with people. I just want to make friends. People I can feel safe going to. 
-
- <br><br>Beyond the immediate sensory overload, the song probes into deeper existential dread and the exhausting performance of appearing "okay." Castro wrestles with the fear of wasted time, questioning whether dedicating his life to music while drinking heavily has yielded growth or merely left him as a "shell of a person." The lyrics highlight the tragic barrier created when someone lies to concerned friends to mask their pain, turning self-preservation into total alienation and making the simple desire to feel like a "normal person" seem impossible. 
-
-<br><br>Every time I enter that office I feel somewhat overwhelmed. Thankfully some are really freindly to me, which makes the experience more welcoming safe. I don't know what to say but I guess this feeling of anxiety or dilemma will forever be within me. Its just a matter of how strong it is. 
-
-</div>
-                </details>
-            </div>
-
-         <!-- BLOG POST 1 -->
-
-          <div class="expandable-post">
-          <h2 class="post-title">Lately, it's been getting late but I'm not tired</h2>
-                <p class="post-preview">September 20, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p> 
-I want to reflect on 'Cinco De Mayo Shit Show' by Marietta. Its from their album Summer Death released on 2013. This is a beautiful song in many perspectives. The song is about existing seemingly without purpose. The lyrics deal with topics like distracting oneself from meaninglessness and how strange it is to be a person at all. 
-
-<br><br><i>Lately, it's been getting late but I'm not tired
-<br>And no thanks to
-<br>Sleepless nights spent burning with desire
-<br>So I'll get in my car
-
-<br><br>We drove to the shoreline with the check engine light on
-<br>We slept in a spare room, sparing no thoughts for our friends
-<br>And we're all going straight to Hell for all the lies we tell ourselves</i>
-
-<br><br>This reflects on the state of aimlessness and blank mind that we can have just to escape reality. Its one of those restless nights, impulsive decisions, regret, and personal alienation. The fact that we know its a problem, but still went with it ruminate something I've also experienced. Escapism and the painful self-awareness of ignoring life's warning signs and personal guilt. 
-
-<br><br><i>Last night, I wanted to leave all my friends out 
-<br>Desperate chance dragged me out of the sand 
-<br>But chance's certain way of getting stuck
-<br>On one small desperate action robbed me of all my good luck
-<br>Why did I think I could make it better now?
-<br>Why did I think I could keep my feet on the ground? </i>
-
-<br><br>Basically, the singer is trapped in a mental pinball machine of self-loathing, bouncing between wanting to ghost everyone who gives a damn and accidentally surviving their own brain. They are wrestling with that classic young-adult identity crisis where you feel like a total impostor in your own life and relationships.Even when a lucky break pulls them back from the edge of a self-destructive spiral, they refuse to take any credit for it. They treat every brief moment of mental clarity like a fluke rather than actual personal growth. In the end, it is a heavy mix of learned helplessness, convinced they are hardwired to be alone, totally unworthy of a softer life, and just waiting for the next inevitable crash while secretly longing for things to change.
-
-<br><br><i>If I wake up and accidentally crawl into your arms It's nothing 
-<br>personal, personhood has always seemed so strange
-<br>Oh-oh-oh
-<br>Why do things always have to go and change?
-<br>Oh-oh-oh
-<br>Be better off if things just stayed the same
-<br>If I freak out and crash my fucking car into your house
-<br>Of course it's personal, personhood has made me feel this way</i>
-
-<br><br>The singer longs for intimacy, but its feels so unfamiliar because they spent so long feeling bad for so long. They don't know how to build up their relationships to a comfortable place of connection. The idea and experience of change has always been something humans have struggled to cope with. Attachments are formed and bonds that seemed unbreakable crumble before you and you’re left searching for the pieces in new ones.
-
-<br><br><i>I'm getting too old for this shit
-<br>I'm throwing fits and acting like a kid again</i>
-
-<br><br>An oxymoron with being frustrated with ones self. The simultaneous feelings of exhaustion and frustration that comes with the song.
-<br>Next topic is probably about The Ghost of You, Feeling not Found, Note to Self, or some other songs/albums. 
-</div>
-                </details>
-            </div>
-
-         <!-- BLOG POST 1 -->
-         <div class="expandable-post">
-          <h2 class="post-title">Are you hiding or Have I abandonded you?</h2>
-                <p class="post-preview">September 18, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p> I'm a bit of a loner if I ain't ganna lie. I think its best for me to meet new people while I'm still at it. Our Class mayor is lowkey a good dude. I was alone waiting for a tricycle and I didn't want to pay a lot for a lone ride so maybe I could still get other students to go with me. When I sat there, god, no one went with me. thankfully he was there so sit with me but that meant he would go without his friends. He asked right before taking off and they said that they would go together. man, do I feel bad? Maybe, but I appreciate what he did there. Maybe he just felt trapped in the moment and couldn't go back. He's a kind person either way, not really thinking, and just decided to accompany me. 
-
-<br>Shoutout to dale as well for safe guarding my phone while I was gone in class. Ts is avoidable too if our prof just excused me sa laboratory checking. I hope I can still catch up. Hiraphirap ng mga quiz, mga lab work lang yung pagasa ko. 
-
-<br>title is from ModernBaseball's 'hiding' on their album 'Holy Ghost'. 
-
-</div>
-                </details>
-            </div>
-
-         <!-- BLOG POST 1 -->
-          <div class="expandable-post">
-          <h2 class="post-title">The Brighest Days are Few and Far Between</h2>
-                <p class="post-preview">September 14, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>Origami Angel's 2023 mixtape and mini "album" has really grown up on me. the two members has a reputation on high-octane genre shifts,  hyper-specific regional pride, and emotional transparency.  The Brightest Days, the Washington, D.C. duo, comprising singer/guitarist Ryland Heagy and drummer Pat Doherty, delivers a project that acts as both a summer soundtrack and a deeply felt exploration of place, mental health, and connection. 
-
-     <br>At its heart, The Brightest Days explores the friction between outward sunshine and internal anxiety. The mixtape frames the summer season not as an escape from existential dread, but as the backdrop against which that dread occurs. Lines detailing seasonal depression, isolation, and social overwhelm are packaged alongside infectious melodies, creating a push-and-pull dynamic where joy and grief coexist.
-
-<br>The message of The Brightest Days strikes a unique chord with me, largely because it subverts typical summer tropes while addressing mental health with unflinching honesty. How it affects listeners and how a person typically reacts comes down to a mix of psychological validation, sonic catharsis, and production dynamics 
-
-<br>The Brightest Days (The title track, not the album), which opens the titular mixtape with an acoustic ukulele intro and softer chorus vocals than are typical for the band. The song was the second written for the album and among the first recorded tracks, and sets the tone for the rest of the record. Threads from The Brightest Days" are woven throughout, from the opening lyrics circling back to bookend the album as the final lines of the last track, Few and Far Between. I think most artists doesn't give the conclusion and introduction to an album like Origami Angel does. They know exactly how to end an album. If you have any experience with Creative writing, or journalism, There's this technique called "circular conclusion." This is where concept of finishing what you started off comes from. If you start a lead or introduction, you must use the exact same words, phrases, and narrative in the conclusion. This gives the feeling of completeness in the conclusion while giving a hook and drive to read more in the introduction. I can only name a few artists who does this. Of course this is not mandatory for a good enough conclusion, but as someone who enjoys albums, not just songs, it gives it a nice and satisfying ending. You can also see this in their other albums like Somewhere City, Gami Gang, and Feeling Not Found..
-                    
-<br><br>Best regards,
-<br>-Andy
-
-</div>
-                </details>
-            </div>
-
-         <!-- BLOG POST 1 -->
-<div class="expandable-post">
-          <h2 class="post-title">To my lord and savior: Linus Torvalds</h2>
-                <p class="post-preview">September 29, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>
-	I’m sure all of us here have used windows before. Whether on a physical personal computer (PC) or on a laptop. In fact, people never really thought of changing into a different operating system? What is an operating system? Well, it's Windows. Windows is both the company name and the operating system itself. It is the core software that runs the whole computer. The main reason why Windows is so relevant in this modern day and age is because it is pre-installed in almost every computer in the world.  If people do have the choice of choosing Windows, macOS (Apple), or Linux operating systems. Why is Windows so dominant even though people do have a choice?
-
-<br>The main reason why people just stick to Windows, even though it is a proven slow and inefficient OS, is for many reasons. According to many online discussions about tech, people seem to have a stigma against Windows because of the forced updates, intrusive bloatware, aggressive advertising, and a loss of user control over the operating system. Linus Torvalds, considered one of the greatest programmers and software engineers of all time, noted that people don’t want to switch to an operating system of their choice because they don't want to. They stay because it's what they already have. Switching is a complicated and time-consuming process. Unless you are a small percent (6.4%) of the population that uses a computer, you stick to an OS because it's what’s given to you.
-
-<br>One more reason is that these big companies (Apple and Microsoft) already own most of the market for computers. Of course, people would build programs that are compatible with Windows and macOS. Why would a developer create a version of their program for a small percentage of their users anyway? It's a timely effort with little demand. A path not worth the effort for programmers with limited time and money. This goes with other big computer manufacturers too. Dell, Intel, Nvidia, AMD, and others build their computers bundled with Windows. These computers lack freedom and customizability, because using them means agreeing to terms and conditions of the companies; people do not have a choice when it comes to programming their own system. 
-
-<br>Yes, these companies do have control over personal and sensitive data. Of course they are protected by government laws and protection acts, but agreeing to the terms and conditions that people dont read, they already sign up for collecting data and information to be shared with other companies masked by the excuse of “more accurate advertising.” Go ahead and search something up in Shopee and see the same product advertised to you on Facebook. It's in their terms and conditions to collect user data. Why is this a problem? Because people don’t usually read 50-page terms of conditions, people are not aware of data collection. In my opinion, people should be aware that other people can see their private data. There are many other options for OS other than Windows and MacOS that do not collect data, like Linux and GNU-based operating systems, but as said before, people just use the system they are given.
-
-<br>To summarize, big companies like Microsoft and MacOS are proven to be slow, predatory, and sensitive to sensitive and private user data and take advantage of their popularity and dominance over the PC market in order to control the digital world. I believe big companies who have a monopoly on the digital market are praying for people's tech illiteracy. People should be able to choose against the norm. Choose trusted and community-led software like Linux and non-proprietary software and be free. As Ritchard Stallman, creator of the GNU Project, once said, a mass collaboration initiative created to build an operating system, rooted in the moral imperative that computer users deserve absolute control over their digital tools, “If the users don't control the program, the program controls the users."
-
-
-<br><br>Resources
-<br>https://www.youtube.com/shorts/pAh5SgZpMGk - Linus Torvads about the pc and android market
-<br>https://www.britannica.com/biography/Richard-Stallman - All about ritchard stallman and the GNU Project.
-<br>https://www.reddit.com/r/opensource/ - a community lead forum about the practice of publishing digital resources publicly alongside their source code or source files, enabling use, study, modification, and redistribution.
-<br><br>Best regards,
-<br>- Andy 
-                    </div>
-                </details>
-            </div>
-
-
-
-         <!-- BLOG POST 1 -->
-<div class="expandable-post">
-          <h2 class="post-title">I fear there might not be "another one"</h2>
-                <p class="post-preview">August 13, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>There's a clear difference between trying to achieve your goals and trying to be someone that you're not. You're identity is something you can't change. It's the environment that changes you. Most of my pent up feelings came from me not being satisfied for who I am. I'm always being tangled up with being someone and being someone with achievements. I'm always tied to the scores I get. The grades I score. The awards that I achieve. I Always forget why I started it all; helping others. 
-
-    <br>Most of my happiness comes from school. The pandemic left me in a place where I always try not to come back from. Of course, working hard comes with awards, praise, and complements, but that's not the reason I started it in the first place. I was never that person. 
-
-    <br>"Re-Do" is the opening track on Modern Baseball's 2012 debut album, Sports. The song is about wanting a fresh start or a "do-over" in a relationship and in social interactions, capturing feelings of anxiety, overthinking, and the awkwardness of trying to express one's feelings properly. Maybe I do want a re-do. A second chance perhaps. But in reality, we don't get a second chance, we never do. Call it cope or whatever, but my life is not changing anytime soon.
-
-<br><br>Best regards,
-<br>- Andy 
-                    </div>
-                </details>
-            </div>
-
-         <!-- BLOG POST 1 -->
-          <div class="expandable-post">
-                <h2 class="post-title">My stance in AI with school and academic work</h2>
-                <p class="post-preview">July 27, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>Who would've known that Using Artificial Intelligence Would Make your Intelligence Artificial. I know that sounds so "Albert and Einstein" type shit but hear me out. I sincerely believe that people and the youth today have been more reliant on AI. Of course, you're going to be inherently more stupid if you use AI for every homework and laboratory activity. It's an easy way out for most students and workers especially to students who knows how to mask the fact that they used AI. 
-
-<br>Look, things might not change if you make the AI do assignments or activities that you already understand. However, there's always development and growth in the fact that you thought and written everything yourself. It's not just about a means to an end. That path of struggle with doing it with yourself will always be a path for YOU to take. It's an assignment, test, quiz, activity, work that over your whole life that YOU chose. At the end of the day, its your fight against yours.
-
-<br><br>Best regards, 
-<br>- Andy
-                    </div>
-                </details>
-            </div>
-
-            <!-- BLOG POST 1 -->
-            <div class="expandable-post">
-                <h2 class="post-title">Facebook and Instagram Stories</h2>
-                <p class="post-preview">July 27, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>One thing that always bugs me the wrong way is the fact that no one ever greets my birthday by posting it to their stories. Makes me want to delete all my social media accounts. I don't think any of my friends ever did that to me, but they do that to each other whether or not the person is active on their accounts. Maybe they know that I'm just not that person to post? I don't know what that means but I try to ignore it especially in my birthday. 
-    <br>I don't know what my reaction will invoke in me but that means a lot. I don't think my friends and family are proud or aware that I'm not a big part of anything. Not a big part of the friend group, family, or any social category. I'm just "that guy" that you CAN invite to the gathering, but you don't have to. I don't contribute too much as well. You don't have to make an IG story or notes, but thank you, even if you just greeted me. 
-    <br>I don't think I'm special enough to anyone for people to even make an Instagram story for me :| 
-
-<br><br>Best regards,
-<br>-Andy
-</p>
-                    </div>
-                </details>
-            </div>
-
-            <!-- BLOG POST 1 -->
-            <div class="expandable-post">
-                <h2 class="post-title">I'm not okay (I promise)</h2>
-                <p class="post-preview">July 25, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>    Lately I've been asking the same question to myself. When I got interviewed for Peer Facilitators, the person asked me if I was sound-minded. You can't pour from an empty cup; you can't help others if you can't help yourself. Am I okay? never really asked myself that. Never really thought of it really. I don't know. Maybe? Have I really "moved on" from high school? I might not really treat myself lightly, but I know that I'm lost. I don't know where to go in life. I want to go somewhere, but I don't think that somewhere in life is a life that I can have happiness. 
-<br><br>Best regards
-<br>- Andy
-</p>
-                    </div>
-                </details>
-            </div>
-
-            <!-- BLOG POST 1 -->
-            <div class="expandable-post">
-                <h2 class="post-title">[WIP] Somewhere City</h2>
-                <p class="post-preview">July 13, 2026 </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>The album, 'Somewhere City' by Origami Angel is their first debut LP that redefined the very concept of 5th-wave emo concept albums. This essay is a reflection and dissection's of Origami Angel's album and the significance of it. In the modern age, the wave of the pre-defined "emo" stereotype is dead. Most common people would think of a Gerard Way 2007 sweeping side bangs and baggy jeans as well as black eye-liner. Couple that with a dark and cringe attitude about hating the color pink, and we have the common "emo" stereotype. However, that main-stream look is now at the past. Emo as a genre is now about combining genres, styles, and other creative outputs. 
-
-<br><br>Welcome to....
-
-    <br>To start off the album, 'Welcome to...", as the title suggests, someone or something is taking us somewhere. The intro riff creates a nostalgic and calming aura just like visiting an old childhood town. Then, the first few words of the song reassures the listeners. Its something we all want to hear from a friend or family member: "When I feel so lost. Without a plan or a purpose, a cent or a dollar, or even a cause. I know where I need to go to feel better, Somewhere that I know that I'll always belong. " Its hinting on a place. Somewhere that the speaker feel safe when feeling like they don't have a purpose, or cause. A place of reassurance. It only appears when it needs you the most. 
-
-    <br>This really reminds me of the "Room of Requirement" in Harry Potter, the room only appears only when needed. If you watched the Harry Potter Films, you know that when Dolores Umbridge banned practical magic, Neville Longbottom discovered the room to give the students a safe space to practice defensive spells and the students used it against Umbridge. This feels the same. Moments later in the song, the line "The city never lets me down" plays over and over again. The harmony is very catchy and feeling out like the speaker is singing along with others as they invite others in this "city" that only appears only when we feel down, rejected, or purposeless. 
-
-<br><br>24 Hr Drive-Thru
-
-    <br>The title describes itself. Its about a song inviting a friend to a drive-through when said friend is feeling sad. The song is very catchy. With a very funky and fast instrumental part near the end. Its a summer, road-trip type of song. The unique thing about this song is that it references real world places. "All you need to do is call me. And I'll take Kenilworth Avenue to 193 and we can get fries under dark stormy skies". Kenilworth Avenue is a road in College Park, Maryland, in the DMV area of the United States that Origami Angel is based out of. The writer is taking Kenilworth to get to Maryland’s Route 193, a major highway that cuts through the state and is a primary access point to the University of Maryland. Along the way the speaker seems to imply that they will pick up the person the song is speaking to, and they will then drive together to enjoy some late-night cuisine at the song’s namesake, a 24 Hour drive thru. 
-
-<br><br>666 flags
-
-</p>
-                    </div>
-                </details>
-            </div>
-
-            <!-- BLOG POST 2 -->
-            <div class="expandable-post">
-                <h2 class="post-title">The Ghost of Marianos</h2>
-                <p class="post-preview">
-                    June 28, 2026
-                </p>
-                <details>
-                    <summary><span class="see-more-btn">See more</span></summary>
-                    <div class="full-content">
-                        <p>    My first week of college passed me like it was yesterday. First day I met a friend in the jeep. Me, being awkward as fuck didn't say a single thing after the "Kamusta na." Man... Am I over thinking it? I hope everyone knows ganyan lang ako. I'd rather not do anything. Be silent. I promise that I'm just like that and I sure hope that they know and have perfected that I'm just generally awkward.
-
-    <br><br>My first week in college went great. Great as in nothing much happened. I still do not know 99% of the people in my class. Although I don't intend to, I'll be normal to know them as the school year goes on. I didn't really care that much. I don't intend to. I want to stay out of the spotlight and do nothing. Maybe its trauma that happened from Grade 11-12, but the more I'm out of it, the safer I feel. Thankfully I found out that I have a friend in the same course and class as me, Dale. Man, shoutout to Dale. I would have been lost without his extroverted ass. I'm forever in dept to him. 
-
-    <br><br>Following the reasons I want to stay out of the spotlight: In college, no one knew who I am (for the most part), so I can be anything I want to be (Finally). For most of my senior High School years, I just wanted to disappear. Gone. Everything hurts so much inside that classroom. Although I grew as a person (for the most part). I lost so much in just those two years: myself. I was so confident, cheerful, without a care in the world. Mental health drains you. I didn't really realize it back then, but it was a decline from the moment I step foot in those walls. Something I learned is that depression, self-hatred, and problems with myself does not happen on an instant. It doesn't happen on a single break-up text, or a hurtful insult. It happens overtime. And when you do notice it, it hurts so much. 
-
-    <br><br>Do I regret what the fuck happened in the last two years? If I was to answer that the day of my high school graduation, absolutely yes. Because quite frankly I was stupidly and hilariously blinded by love. If I was to go back and meet myself on February 15th, 2025, I would beat the living shit out of me.
-
-    <br><br>Summer vacation started and I locked myself inside my room. Didn't go out. Just by myself. I told myself I would one, focus on my part-time job, and two, work on myself. I declined every offer I got to hang out with friends (no offence) and left myself inside. I just didn't want to be anybody anymore. If I was going to be in college, I had to learn to be myself. I want to explore more about this topic but unfortunately this is getting out of topic, so I am going to leave this in a separate post. 
-
-    <br><br>College is such a mixed bag. I see myself in some of my classmates. Some who raises their hand in every question to get as much points as possible, I used to be like that in my grade 8-9 classes when I started taking school seriously. Some, having an intimidating stare and would rather sit in the back of the room and talk to no one, me as of lately. Maybe I just view myself that has gone through a lot, but I frankly just don't give a fuck anymore. Being myself and not letting anyone change me is my safety rule. I try to ignore the aspects I see in someone that I relate to or envy. Because those are some of the things that makes me want to be something that I don't want to. I want to be myself, someone who choses what they are. Because most of the time, it's me VS me. Most of my life after getting a degree, job, or even a family, I'm going to be alone making those little chooses. I want to see a future where I see myself. 
-
-<br><br>Best regards,
-<br>Andy
-</p>
-                    </div>
-                </details>
-            </div>
-
-        </div>
-
-    </div>
-
 </body>
-
- <style>
-        body {
-            margin: 0;
-            padding: 20px;
-            font-family: sans-serif;
-            background-color: #f4f5f7; /* Slightly darker background to make posts pop */
-        }
-
-        /* The main grid container holding both columns */
-        .blog-container {
-            display: grid;
-            grid-template-columns: 1fr 2fr; /* Two equal columns */
-            gap: 40px;                      /* Clear spacing between left and right columns */
-            max-width: 3200px;
-            margin: 0 auto;                 
-        }
-
-        /* Individual column layout settings */
-        .column {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;                      /* Spacing between items inside the column */
-        }
-
-        /* Image styling */
-        .bkg {
-            width: 500px;           
-            height: 250px;
-            opacity: 0.9;           
-            object-fit: cover;
-            object-position: center;
-            border-radius: 8px;            
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        /* --- Individual Blog Post Card Styling --- */
-        .expandable-post {
-            background-color: #fff;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Adds a subtle shadow separator */
-            border: 1px solid #e1e4e8;              /* Defines the edges of the post */
-        }
-
-        .post-title {
-            margin-top: 0;
-            margin-bottom: 10px;
-            color: #222;
-        }
-
-        .post-preview {
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 12px;
-        }
-
-        /* Hide native summary markers */
-        details summary {
-            list-style: none;
-            outline: none;
-        }
-        details summary::-webkit-details-marker {
-            display: none;
-        }
-
-        /* Interactive "See more" text styling */
-        .see-more-btn {
-            color: #0066cc;
-            cursor: pointer;
-            font-weight: bold;
-            display: inline-block;
-        }
-
-        .see-more-btn:hover {
-            text-decoration: underline;
-        }
-
-        /* Expanded content layout block */
-        .full-content {
-            color: #444;
-            line-height: 1.6;
-            padding-top: 15px;
-            margin-top: 10px;
-            border-top: 1px dashed #ddd;
-        }
-    </style>
 </html>
