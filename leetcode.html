@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Andy - Daily LeetCode</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="page">
+
+    <div class="page-head">
+        <h1>Daily LeetCode</h1>
+        <p>A problem a day, keeps ma'am Aida away.
+        </p>
+    </div>
+   <p>All solutions are on my <a href="https://github.com/Alephia2/stuff/tree/main/leetcode"> github</a>)</p>
+
+    <!-- PASTE NEW ENTRIES HERE (newest on top). Template: leetcode-entry-template.html -->
+     <div class="expandable-post">
+        <h2 class="post-title"><a href="https://leetcode.com/problems/longest-common-prefix/" target="_blank">Plus One
+
+</a></h2>
+        <p class="post-preview">November 26, 2026 <span class="lc-diff easy">Easy</span></p>
+        <details>
+            <summary><span class="see-more-btn">See more</span></summary>
+            <div class="full-content">
+                <p class="lc-label">Solution</p>
+                <script type="text/plain" class="lc-text">
+You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.
+
+- im too lazy to explain the algorithm at this moment but all i can say is standard string manipulation or convertion will fail so you have to manipulate the index of the element's value in the array itself. plus the contraints states that it will tests up to 100 digits long. thats too ineficient.                </script>
+                <p class="lc-label">Notes</p>
+                <script type="text/plain" class="lc-text lc-diary">
+N/A                </script>
+            </div>
+        </details>
+    </div>
+    <!-- SAMPLE ENTRY 1: delete this whole block when you add your own -->
+<div class="expandable-post">
+        <h2 class="post-title"><a href="https://leetcode.com/problems/longest-common-prefix/" target="_blank">Longest Common Prefix
+</a></h2>
+        <p class="post-preview">November 7, 2026 <span class="lc-diff easy">Easy</span></p>
+        <details>
+            <summary><span class="see-more-btn">See more</span></summary>
+            <div class="full-content">
+                <p class="lc-label">Solution</p>
+                <script type="text/plain" class="lc-text">
+Problem requires that a given array of strings, return a string with the common prefix of letters between them. ex: string strs = ["flower","flow","flight"] output should be "fl". 
+
+- Assume that the letters are matching then write a condition of which it only stops under a certain condition 
+
+- Two ways: Horizontal scanning compares a running prefix string against each subsequent string one by one and shrinks it until it matches, whereas vertical scanning checks the character at the same index across all strings column-by-column until a mismatch or string end occurs.
+
+- one obscured way that I thought of is to compare ASCII values of the letters until it matches or the binary though .sizeof(). But I think thats too complicated for an easy question.
+                </script>
+
+                <p class="lc-label">Notes</p>
+                <script type="text/plain" class="lc-text lc-diary">
+vertical scanning is better for time complexity and simplicity of the code so do that bro 
+                </script>
+            </div>
+        </details>
+    </div>
+    <!-- SAMPLE ENTRY 1: delete this whole block when you add your own -->
+    <div class="expandable-post">
+        <h2 class="post-title"><a href="https://leetcode.com/problems/palindrome-number/description/" target="_blank">Pallindrome number</a></h2>
+        <p class="post-preview">November 3, 2026 <span class="lc-diff easy">Easy</span></p>
+        <details>
+            <summary><span class="see-more-btn">See more</span></summary>
+            <div class="full-content">
+                <p class="lc-label">Solution</p>
+                <script type="text/plain" class="lc-text">
+Core Logic involves to map all posible values of each Roman symbol to it's assigned integer value as provided. (I=1, V=5, X=10, L=50, C=100, D=500, M=1000). This is very simple but a challange is implementing a way to circumbent the 'four' rule.
+
+- Roman numerals are usually written largest to smallest from left to right. However, the numeral for four is not IIII. Instead, the number four is written as IV. 
+
+- Another component to solving it was Normal Addition: If current character's value >= next character's value, add the current value to total.   Subtraction Rule: If current character's value < next character's value, subtract the current value from total. 
+                </script>
+
+                <p class="lc-label">Notes</p>
+                <script type="text/plain" class="lc-text lc-diary">
+Ultimately chose an algorithm to read and linear serach from right to left to convert the string to integers. Got stuck for an hour on a lot of logical bugs. Will know implement flowchart next solving.
+                </script>
+            </div>
+        </details>
+    </div>
+
+    <div class="expandable-post">
+        <h2 class="post-title"><a href="https://leetcode.com/problems/roman-to-integer" target="_blank">Roman to Integer</a></h2>
+        <p class="post-preview">November 3, 2026 <span class="lc-diff easy">Easy</span></p>
+        <details>
+            <summary><span class="see-more-btn">See more</span></summary>
+            <div class="full-content">
+                <p class="lc-label">Solution</p>
+                <script type="text/plain" class="lc-text">
+Problem requires to know that given an integer x, return true if the number is a pallindrome (the same reversed), and false if not. One universal rule is a negative number will always return false. 
+
+-initially thought of a oslution requiring an algorithm to reverse it then compare each number with a corresponding number. but You dont need to reverse it. Once you extract the number in an array, just compare it with a corresponding number on the end. No reversing needed.
+
+-Make use of remainder property of deviding by 10. When getting the remainder of any number when dividing by 10, you get the last digit. 
+
+
+                </script>
+
+                <p class="lc-label">Notes</p>
+                <script type="text/plain" class="lc-text lc-diary">
+Again got stuck on a lot of bugs and 2 hours of trying to figure out that you dont need to reverse the numberr
+                </script>
+            </div>
+        </details>
+    </div>
+
+    <!-- SAMPLE ENTRY 2: delete this whole block when you add your own -->
+   
+<script>
+/* Turns the "paste here" blocks into readable text/code. Nothing to edit. */
+document.querySelectorAll('script[type="text/plain"]').forEach(function (s) {
+    var el = document.createElement('pre');
+    el.className = s.className;
+    if (s.dataset.lang) el.dataset.lang = s.dataset.lang;
+    el.textContent = s.textContent.replace(/^\n+/, '').replace(/\s+$/, '');
+    s.replaceWith(el);
+});
+</script>
+
+</body>
+
+<style>
+        body { margin: 0; padding: 30px 20px 60px; font-family: sans-serif; background-color: #f4f5f7; }
+        .page { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+        /* Page heading */
+        .page-head { padding-bottom: 14px; border-bottom: 2px solid #222; }
+        .page-head h1 { margin: 0 0 6px; font-size: 2.2rem; letter-spacing: -0.02em; color: #222; }
+        .page-head p { margin: 0; color: #666; }
+
+        /* Cards: stripe on the left shows difficulty */
+        .expandable-post { display: flex; flex-direction: column; background-color: #fff; padding: 25px 25px 22px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e1e4e8; }
+
+        .expandable-post:has(details[open])   { box-shadow: 0 10px 24px rgba(30, 33, 40, 0.10); }
+
+        /* Date on top, difficulty on the right, then the title */
+        .post-preview { order: -1; display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px; color: #666; font-size: 0.9rem; font-weight: 600; }
+        .post-title { margin: 0 0 14px; font-size: 1.4rem; line-height: 1.25; color: #222; }
+        .post-title a { color: inherit; text-decoration: none; }
+        .post-title a:hover { color: #0066cc; text-decoration: underline; }
+
+        .lc-diff { padding: 2px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: bold; }
+        .lc-diff.easy   { background: #ffffff; color: #000000; }
+        .lc-diff.medium { background: #ffffff; color: #000000; }
+        .lc-diff.hard   { background: #ffffff; color: #000000; }
+
+        /* See more / See less button */
+        details summary { list-style: none; outline: none; }
+        details summary::-webkit-details-marker { display: none; }
+        details summary:focus-visible .see-more-btn { outline: 2px solid #0066cc; outline-offset: 3px; }
+        .see-more-btn { display: inline-block; padding: 5px 14px; border: 1px solid #cfd8e6; border-radius: 999px; color: #0066cc; font-size: 0.88rem; font-weight: bold; cursor: pointer; }
+        .see-more-btn::after { content: "\25BE"; margin-left: 7px; }
+        .see-more-btn:hover { background: #f0f5fc; }
+        details[open] .see-more-btn { font-size: 0; }
+        details[open] .see-more-btn::after { content: "See less \25B4"; font-size: 0.88rem; margin: 0; }
+
+        /* Opened entry */
+        .full-content { color: #444; line-height: 1.6; padding-top: 16px; margin-top: 14px; border-top: 1px dashed #ddd; }
+        .lc-label { margin: 22px 0 8px; font-weight: bold; color: #222; }
+        .full-content > .lc-label:first-child { margin-top: 0; }
+        .lc-text { margin: 0; font: inherit; white-space: pre-line; }
+        .lc-diary { background: #f6f8fb; padding: 14px 16px; border-left: 3px solid #b9c4d6; border-radius: 0 6px 6px 0; }
+
+        .lc-code { margin: 0; padding: 16px 18px; background: #1e2128; color: #e6e9ef; border-radius: 6px; overflow-x: auto; font: 13px/1.65 "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+        .lc-code[data-lang]::before { content: attr(data-lang); display: block; margin-bottom: 10px; color: #7f8aa0; font-size: 12px; }
+    </style>
+</html>
